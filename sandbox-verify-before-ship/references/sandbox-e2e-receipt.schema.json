@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superada.ai/schemas/sandbox-e2e-receipt.v1.json",
+  "title": "Sandbox E2E Verification Receipt (v1)",
+  "description": "Structured, verifiable proof manifest produced by an independent verifier agent after driving a live sandbox deployment of an exact 40-hex commit SHA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "candidateSha",
+    "sandbox",
+    "actors",
+    "telemetry",
+    "artifacts",
+    "flows",
+    "generatedAt"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "enum": [
+        "ec.sandbox-e2e-receipt/v1",
+        "sandbox-e2e-receipt/v1"
+      ]
+    },
+    "candidateSha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Exact lowercase 40-hex Git commit SHA deployed to sandbox and proposed for promotion."
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "versionEndpoint",
+        "observedSha",
+        "verifiedAt",
+        "testAccount"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "versionEndpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "observedSha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "Exact 40-hex Git SHA read back from the live sandbox version endpoint; must equal candidateSha."
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "testAccount": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Disposable or documented non-production test account identifier used during E2E."
+        }
+      }
+    },
+    "actors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorId",
+        "verifierId",
+        "verifierRunId"
+      ],
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier of the agent or engineer who authored the PR."
+        },
+        "authorRunId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional run/thread identifier of the author; if provided, must differ from verifierRunId."
+        },
+        "verifierId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifier of the independent verifier agent; must differ from authorId (case-insensitive, trimmed)."
+        },
+        "verifierRunId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique run/session/thread identifier of the independent verification run."
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "consoleErrors",
+        "uncaughtPageErrors",
+        "http5xx",
+        "failedApiRequests"
+      ],
+      "properties": {
+        "consoleErrors": {
+          "type": "integer",
+          "const": 0
+        },
+        "uncaughtPageErrors": {
+          "type": "integer",
+          "const": 0
+        },
+        "http5xx": {
+          "type": "integer",
+          "const": 0
+        },
+        "failedApiRequests": {
+          "type": "integer",
+          "const": 0
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "video",
+        "screenshots"
+      ],
+      "properties": {
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Relative path within artifact root (no leading '/', no '..', no symlinks)."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "durationSeconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "shareUrl": {
+              "type": "string",
+              "pattern": "^https?://"
+            }
+          }
+        },
+        "screenshots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "flow",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "flow": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "shareUrl": {
+                "type": "string",
+                "pattern": "^https?://"
+              }
+            }
+          }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "status",
+          "screenshot"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "const": "pass"
+          },
+          "screenshot": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Must match the path of one of the verified entries in artifacts.screenshots."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "qaValidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "exitCode"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "const": "PASS"
+        },
+        "exitCode": {
+          "type": "integer",
+          "const": 0
+        },
+        "reportPath": {
+          "type": "string"
+        }
+      }
+    },
+    "proofDocUrl": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "const": "hmac-sha256"
+        },
+        "keyId": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -27,6 +27,13 @@ Open-source skills and scripts built by the [Enterprise Crew](https://github.com
 | [image-taste](./image-taste/) | Elite website image-to-code skill. Generates premium design images first, deeply analyzes them, then implements. Preferred in Codex for visual web tasks with separate readable images per section. |
 | [design-eval-loop](./design-eval-loop/) | Iterate an existing UI artifact to a verified 5/5 design score with per-view dead-item audits, rubric scoring, fixes, and fresh re-score receipts. |
 | [publish-skill](./publish-skill/) | Sanitize and publish agent skills to GitHub, SuperAda, and ClawHub with receipts. |
+| [superpro](./superpro/) | Run a subscription-backed Claude, Codex, and Gemini council via 0hq/superpro with cross-review and report verification |
+| [macos-system-optimizer](./macos-system-optimizer/) | Safety-first macOS diagnostics across thermals, network/bufferbloat, browsers, LaunchAgents, storage, and unused apps with rollback scripts |
+| [ui-hillclimb](./ui-hillclimb/) | Iterative 2026 UI quality loop with isolated builds, light/dark multi-viewport captures, 3-family visual judges, and keep-or-revert logs |
+| [sandbox-verify-before-ship](./sandbox-verify-before-ship/) | Merge-to-sandbox release gate with independent browser E2E receipts, fail-closed two-tier diff classifier, and 60s auto-rollback |
+| [autonomy-risk-gate](./autonomy-risk-gate/) | Pre-action risk gate that runs reversible sub-9/10 tasks with receipts and batches high-risk or irreversible items for owner approval |
+| [agent-text-audit](./agent-text-audit/) | Replace enforceable AGENTS.md and skill prose with types, lints, and tests, verified via a blinded 3-condition ablation eval |
+| [goal-runner](./goal-runner/) | External singleton bash supervisor pattern with flock, bounded backoff, PAUSE marker, and probe-verified completion for long jobs |
 
 ## About
 
